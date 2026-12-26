@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+get() { grep -m1 "^$1=" ~/.patchup/secrets.env | cut -d= -f2-; }
+export ADMIN_USERNAME="$(get ADMIN_USERNAME)" ADMIN_PASSWORD="$(get ADMIN_PASSWORD)"
+export PW_MODULE="${PW_MODULE:-$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright}"
+rm -rf shots
+node flow.mjs

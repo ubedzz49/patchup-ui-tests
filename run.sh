@@ -7,3 +7,4 @@ export PW_MODULE="${PW_MODULE:-$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/pla
 rm -rf shots
 node flow.mjs
 [ "${V2:-1}" = "1" ] && rm -rf shots-v2 && node flow-v2.mjs
+[ "${VERIFY:-1}" = "1" ] && rm -rf shots-verify && node flow-verify.mjs

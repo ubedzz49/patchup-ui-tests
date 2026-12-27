@@ -102,7 +102,6 @@ try {
     await fam.getByTestId(`party-${k}-phone`).fill(rnd());
     await fam.getByTestId(`party-${k}-religion`).selectOption("islam");
   }
-  await fam.getByTestId("party-3-more-lang").selectOption("ta");
   await fam.getByTestId("group-note").waitFor();
   const note = await fam.getByTestId("group-note").innerText();
   if (!/90 minutes/.test(note)) throw new Error(`group note: ${note}`);

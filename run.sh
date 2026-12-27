@@ -11,3 +11,4 @@ node flow.mjs
 [ "${STALL:-1}" = "1" ] && rm -rf shots-stall && node flow-stall.mjs
 [ "${PANEL:-1}" = "1" ] && rm -rf shots-panel && node flow-panel.mjs
 [ "${REACH:-1}" = "1" ] && rm -rf shots-reach && node flow-reach.mjs
+[ "${SCALE:-1}" = "1" ] && rm -rf shots-scale && node flow-scale.mjs

@@ -48,7 +48,7 @@ try {
   const experts = (await api("/experts?role=psychologist", { token: fam })).experts;
   const scholars = (await api("/experts?role=scholar&religion=islam", { token: fam })).experts;
   const psyId = experts.find((e) => e.name === "Dr. Meera Kapoor").id, schId = scholars.find((e) => e.name === "Maulana Arif Qasmi").id;
-  const { id: caseId } = await api("/cases", { token: fam, body: {
+  const { id: caseId, code: CODE } = await api("/cases", { token: fam, body: {
     screening: SCREEN, ownerIsParty: true, category: "property", subType: "ancestral_house", title: TITLE, description: "My cousin and I disagree about who runs our late grandfather's shop. It has become very bitter.",
     parties: [{ name: "Rashid", relation: "Self", phone: "0000000000", religion: "islam" }, { name: "Tariq Khan", relation: "Cousin", phone: other, religion: "islam" }],
     wantsScholar: true, psychologistId: psyId, scholarIds: [schId], shareRecordings: true, acceptTerms: true } });
@@ -61,7 +61,7 @@ try {
   await api(`/cases/${caseId}/sittings/${s1.id}/confirm`, { token: fam, body: { optionId: c.sittings[0].options[0].id } });
   const co = await api("/payments/checkout", { token: fam, body: { sittingId: s1.id } });
   if (!co.free) await api(`/payments/${co.payment.id}/confirm`, { token: fam, body: { method: "upi" } });
-  step(`setup: case ${caseId}, first sitting paid`);
+  step(`setup: case ${CODE}, first sitting paid`);
 
   // ---- the call, then the scholar stops it for safety
   const famPage = await (await ctx()).newPage();
@@ -92,13 +92,13 @@ try {
   await adm.getByTestId("admin-login").click();
   await adm.waitForURL("**/admin");
   await adm.getByTestId("tab-reports").click();
-  await adm.getByTestId("report-row").filter({ hasText: TITLE }).getByTestId("report-open").click();
+  await adm.getByTestId("report-row").filter({ hasText: CODE }).getByTestId("report-open").click();
   await adm.getByTestId("report-chat").waitFor();
   // egress finishes the files a few seconds after the room closes
   let recs = 0;
   for (let i = 0; i < 10 && recs < 2; i++) {
     recs = await adm.locator("audio").count();
-    if (recs < 2) { await adm.waitForTimeout(3000); await adm.getByTestId("tab-reports").click(); await adm.getByTestId("report-row").filter({ hasText: TITLE }).getByTestId("report-open").click(); await adm.getByTestId("report-chat").waitFor(); }
+    if (recs < 2) { await adm.waitForTimeout(3000); await adm.getByTestId("tab-reports").click(); await adm.getByTestId("report-row").filter({ hasText: CODE }).getByTestId("report-open").click(); await adm.getByTestId("report-chat").waitFor(); }
   }
   if (recs < 2) throw new Error(`expected 2 recordings, saw ${recs}`);
   const src = await adm.locator("audio").first().getAttribute("src");
@@ -108,7 +108,7 @@ try {
   step(`admin sees chat, sittings and ${recs} playable recordings`);
   await adm.getByTestId("resolve-note").fill("Recording confirms repeated insults towards the scholar.");
   await adm.getByTestId("confirm-report").click();
-  await adm.getByTestId("report-row").filter({ hasText: TITLE }).waitFor({ state: "detached" });
+  await adm.getByTestId("report-row").filter({ hasText: CODE }).waitFor({ state: "detached" });
   step("report confirmed");
 
   // ---- the family sees the conduct closure; the other party reads the transcript

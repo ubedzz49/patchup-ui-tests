@@ -6,3 +6,4 @@ export ADMIN_USERNAME="$(get ADMIN_USERNAME)" ADMIN_PASSWORD="$(get ADMIN_PASSWO
 export PW_MODULE="${PW_MODULE:-$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright}"
 rm -rf shots
 node flow.mjs
+[ "${V2:-1}" = "1" ] && rm -rf shots-v2 && node flow-v2.mjs

@@ -8,3 +8,4 @@ rm -rf shots
 node flow.mjs
 [ "${V2:-1}" = "1" ] && rm -rf shots-v2 && node flow-v2.mjs
 [ "${VERIFY:-1}" = "1" ] && rm -rf shots-verify && node flow-verify.mjs
+[ "${STALL:-1}" = "1" ] && rm -rf shots-stall && node flow-stall.mjs

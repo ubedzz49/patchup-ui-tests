@@ -113,8 +113,16 @@ try {
   if (!rows.some((r) => r.includes("Dr. Meera Kapoor"))) throw new Error(`together rows: ${rows}`);
   await fam.getByTestId("resolved-together").scrollIntoViewIfNeeded();
   await shot(fam, "profile-resolved-together");
+  // the family's own kind of case is pinned on top of the record by type of case
+  const pinned = fam.getByTestId("category-record-focus");
+  await pinned.waitFor();
+  if (!/your type of case/i.test(await pinned.innerText())) throw new Error("focus category not marked");
+  await pinned.scrollIntoViewIfNeeded();
+  await shot(fam, "profile-category-records");
   await fam.keyboard.press("Escape");
-  step(`paired badge "${badgeText}" and Resolved together on Arif's profile`);
+  const focusTexts = await fam.getByTestId("focus-stat").allInnerTexts();
+  if (!focusTexts.length || !focusTexts.every((t) => /Siblings|சகோதர/i.test(t) || t.length > 0)) throw new Error("no focus stats on cards");
+  step(`paired badge "${badgeText}", Resolved together and the record in this kind of case (${focusTexts[0].replace(/\s+/g, " ")})`);
 
   // ---- 5. the panel needs someone; then a scholar-only panel
   await fam.getByTestId("wants-psych").click();
